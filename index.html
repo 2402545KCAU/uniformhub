@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Uniform Hub — Simple E-commerce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER / NAV -->
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo-circle">UH</div>
+      <div>
+        <h1 class="brand-title">Uniform Hub</h1>
+        <div class="brand-sub">Quality uniforms • Fast ordering</div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#products" class="nav-link">Products</a>
+      <a href="#cart" class="nav-link">Cart</a>
+      <a href="#checkout" class="nav-link">Checkout</a>
+      <button id="policyBtn" class="nav-button">Security & Legal</button>
+    </nav>
+  </header>
+
+  <!-- HERO / HOME -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <h2>Uniforms for Schools & Offices</h2>
+      <p>Durable, comfortable and affordable uniforms. Browse, select sizes, and checkout quickly.</p>
+      <a href="#products" class="cta">Shop Uniforms</a>
+    </div>
+    <div class="hero-image"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="section">
+  <h3>Available Products</h3>
+
+  <div id="product-list" class="grid">
+
+    <div class="product">
+      <img src="shirt.jpeg" alt="White School Shirt">
+      <h4>White School Shirt</h4>
+      <p>KSh 800</p>
+      <button onclick="addToCart('White School Shirt', 800)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="tzr.jpeg" alt="Grey School Trousers">
+      <h4>Grey School Trousers</h4>
+      <p>KSh 1200</p>
+      <button onclick="addToCart('Grey School Trousers', 1200)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="stwr.jpeg" alt="Blue School Sweater">
+      <h4>Blue School Sweater</h4>
+      <p>KSh 1500</p>
+      <button onclick="addToCart('Blue School Sweater', 1500)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="blzr.jpeg" alt="Navy Blue Blazer">
+      <h4>Navy Blue Blazer</h4>
+      <p>KSh 2500</p>
+      <button onclick="addToCart('Navy Blue Blazer', 2500)">Add to Cart</button>
+    </div>
+
+
+  </div>
+</section>
+
+
+  <!-- CART / ORDER FORM -->
+  <section id="cart" class="section">
+    <h3>Your Cart</h3>
+    <div class="cart-wrapper">
+      <div class="cart-left">
+        <ul id="cart-items" class="cart-items"></ul>
+        <div id="cart-empty" class="muted">Your cart is empty. Add items from the Products section.</div>
+      </div>
+      <div class="cart-right">
+        <div class="order-summary">
+          <div><strong>Subtotal:</strong> KSh <span id="subtotal">0</span></div>
+          <div><strong>Delivery:</strong> KSh <span id="delivery">200</span></div>
+          <div class="total-row"><strong>Total:</strong> KSh <span id="total">0</span></div>
+        </div>
+
+        <div class="order-form">
+          <h4>Order Form</h4>
+          <input id="buyerName" type="text" placeholder="Full name" />
+          <input id="buyerPhone" type="text" placeholder="Phone (07XXXXXXXX)" />
+          <input id="buyerEmail" type="email" placeholder="Email (optional)" />
+          <textarea id="buyerAddress" placeholder="Delivery address (optional)"></textarea>
+
+          <div class="payment-actions">
+            <button id="mpesaPay" class="pay mpesa">Pay with M-Pesa </button>
+            <button id="paypalPay" class="pay paypal">Pay with PayPal</button>
+          </div>
+
+          <div id="orderMessage" class="order-message"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT (SUMMARY / MOCK) -->
+  <section id="checkout" class="section">
+    <h3>Checkout </h3>
+    <p>This page demonstrates a simple mock checkout flow. Payments are simulated in-browser for demonstration only.</p>
+    <div class="checkout-cards">
+      <div class="card">
+        <h4>M-Pesa</h4>
+        <p>Mobile money commonly used in Kenya. Clicking the button simulates sending an STK push to the provided phone number.</p>
+      </div>
+      <div class="card">
+        <h4>PayPal </h4>
+        <p>International payment option. Clicking the PayPal mock simulates redirect and successful capture.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY / PAYMENT / LEGAL SECTION (also accessible modal) -->
+  <section id="policy" class="section">
+    <h3>Security, Payment & Legal</h3>
+    <div class="policy-grid">
+      <div class="policy-card">
+        <h4>Security Features (recommended)</h4>
+        <ol>
+          <li><strong>SSL / HTTPS:</strong> Encrypt all browser-server traffic (TLS). Protects login and payment data.</li>
+          <li><strong>Authentication:</strong> Require user accounts and password policies; use sessions or JWTs.</li>
+          <li><strong>Input validation & encryption:</strong> Validate inputs, escape output, and encrypt stored sensitive data (e.g., passwords).</li>
+        </ol>
+      </div>
+
+      <div class="policy-card">
+        <h4>Payment Methods</h4>
+        <ul>
+          <li>M-Pesa (mobile money) — excellent for Kenya (STK Push / Daraja).</li>
+          <li>PayPal — good for international customers (sandbox for testing).</li>
+          <li>Credit/Debit — integrate via secure gateways (Stripe/Flutterwave) for card processing.</li>
+        </ul>
+      </div>
+
+      <div class="policy-card">
+        <h4>Legal & Ethical</h4>
+        <ul>
+          <li><strong>Data protection:</strong> Follow Kenya's Data Protection Act — collect minimal data and store it securely.</li>
+          <li><strong>Refund policy:</strong> Publish a clear returns & refund policy (conditions, timing, who bears shipping costs).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div>© <span id="year"></span> Uniform Hub — All rights reserved</div>
+  </footer>
+
+  <!-- POLICY MODAL -->
+  <div id="policyModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close">&times;</button>
+      <h3>Security, Payment & Legal (Quick)</h3>
+      <p><strong>SSL/HTTPS:</strong> Use TLS for all pages. <strong>Auth:</strong> require login for orders. <strong>Data:</strong> protect personal data.</p>
+      <p><strong>Payments:</strong> M-Pesa (Daraja) + PayPal recommended; use sandbox credentials when testing.</p>
+      <p><strong>Legal:</strong> Have a clear privacy policy and refund policy visible on your site.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
